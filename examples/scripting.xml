@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="PrePostConditionExample">
+    <Sequence>
+      <Script code="door_closed := true; arrived := false"/>
+      <OpenDoor _skipIf="!door_closed" _onSuccess="door_closed := false"/>
+      <GoTo goal="{target}" _while="battery_level &gt; 20" _onSuccess="arrived := true" _onHalted="arrived := false"/>
+      <SaySomething message="到着しました" _skipIf="!arrived"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

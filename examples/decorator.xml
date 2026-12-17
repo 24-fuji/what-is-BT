@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="InverterExample">
+    <Sequence>
+      <Inverter>
+        <IsDoorClosed/>
+      </Inverter>
+      <PassThroughDoor/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ForceSuccessExample">
+    <Sequence>
+      <ForceSuccess>
+        <SaySomething message="失敗しても続行します"/>
+      </ForceSuccess>
+      <GoTo goal="A"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ForceFailureExample">
+    <Fallback>
+      <GoTo goal="{target}"/>
+      <ForceFailure>
+        <SaySomething message="到達できませんでした"/>
+      </ForceFailure>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="RepeatExample">
+    <Repeat num_cycles="3">
+      <ClapHands/>
+    </Repeat>
+  </BehaviorTree>
+
+  <BehaviorTree ID="RetryExample">
+    <RetryUntilSuccessful num_attempts="5">
+      <PickLock/>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+
+  <BehaviorTree ID="KeepRunningUntilFailureExample">
+    <KeepRunningUntilFailure>
+      <IsBatteryOK/>
+    </KeepRunningUntilFailure>
+  </BehaviorTree>
+
+  <BehaviorTree ID="DelayExample">
+    <Delay delay_msec="3000">
+      <SaySomething message="3秒後に話します"/>
+    </Delay>
+  </BehaviorTree>
+
+  <BehaviorTree ID="TimeoutExample">
+    <RetryUntilSuccessful num_attempts="3">
+      <Timeout msec="5000">
+        <GoTo goal="{target}"/>
+      </Timeout>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+
+  <BehaviorTree ID="RunOnceExample">
+    <Sequence>
+      <RunOnce then_skip="true">
+        <CalibrateArm/>
+      </RunOnce>
+      <GoTo goal="{target}"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="PreconditionExample">
+    <Precondition if="battery_level &gt; 20" else="FAILURE">
+      <GoTo goal="{target}"/>
+    </Precondition>
+  </BehaviorTree>
+
+  <BehaviorTree ID="LoopExample">
+    <LoopString queue="A;B;C" value="{waypoint}" if_empty="SUCCESS">
+      <GoTo goal="{waypoint}"/>
+    </LoopString>
+  </BehaviorTree>
+
+  <BehaviorTree ID="SkipUnlessUpdatedExample">
+    <Sequence>
+      <SkipUnlessUpdated entry="{target}">
+        <SaySomething message="目標が更新されました"/>
+      </SkipUnlessUpdated>
+      <GoTo goal="{target}"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="WaitValueUpdateExample">
+    <WaitValueUpdate entry="{target}">
+      <GoTo goal="{target}"/>
+    </WaitValueUpdate>
+  </BehaviorTree>
+</root>

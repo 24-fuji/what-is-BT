@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="SequenceExample">
+    <Sequence name="fetch_beer">
+      <OpenFridge/>
+      <GrabBeer/>
+      <CloseFridge/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="AsyncSequenceExample">
+    <ReactiveSequence>
+      <IsEnemyVisible/>
+      <AsyncSequence>
+        <AimWeapon/>
+        <FireWeapon/>
+        <ReloadWeapon/>
+      </AsyncSequence>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="SequenceWithMemoryExample">
+    <ReactiveSequence>
+      <IsBatteryOK/>
+      <SequenceWithMemory name="patrol">
+        <GoTo goal="A"/>
+        <GoTo goal="B"/>
+        <GoTo goal="C"/>
+      </SequenceWithMemory>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ReactiveSequenceExample">
+    <ReactiveSequence>
+      <IsEnemyVisible/>
+      <ApproachEnemy/>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="FallbackExample">
+    <Fallback name="open_the_door">
+      <IsDoorOpen/>
+      <OpenDoor/>
+      <UnlockDoor/>
+      <SmashDoor/>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="AsyncFallbackExample">
+    <ReactiveSequence>
+      <IsHungry/>
+      <AsyncFallback>
+        <FindFoodInBackpack/>
+        <FindNearbyRestaurant/>
+        <OrderFoodDelivery/>
+      </AsyncFallback>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ReactiveFallbackExample">
+    <ReactiveFallback>
+      <IsRested/>
+      <SleepInBed/>
+    </ReactiveFallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ParallelExample">
+    <Parallel success_count="2" failure_count="2">
+      <DetectByCamera/>
+      <DetectByLidar/>
+      <DetectByRadar/>
+    </Parallel>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ParallelAllExample">
+    <ParallelAll max_failures="2">
+      <CalibrateArm/>
+      <CalibrateCamera/>
+      <CalibrateGripper/>
+    </ParallelAll>
+  </BehaviorTree>
+
+  <BehaviorTree ID="IfThenElseExample">
+    <IfThenElse>
+      <IsDoorOpen/>
+      <PassThroughDoor/>
+      <TryAnotherPath/>
+    </IfThenElse>
+  </BehaviorTree>
+
+  <BehaviorTree ID="WhileDoElseExample">
+    <WhileDoElse>
+      <IsBatteryOK/>
+      <ContinueMission/>
+      <GoToChargingStation/>
+    </WhileDoElse>
+  </BehaviorTree>
+
+  <BehaviorTree ID="SwitchExample">
+    <Switch3 variable="{robot_state}" case_1="IDLE" case_2="WORKING" case_3="ERROR">
+      <HandleIdle/>
+      <HandleWorking/>
+      <HandleError/>
+      <HandleUnknownState/>
+    </Switch3>
+  </BehaviorTree>
+
+  <BehaviorTree ID="TryCatchExample">
+    <TryCatch catch_on_halt="true">
+      <OpenGripper/>
+      <ApproachObject/>
+      <CloseGripper/>
+      <ReturnToHome/>
+    </TryCatch>
+  </BehaviorTree>
+
+  <BehaviorTree ID="FinallyExample">
+    <Finally halt_timeout_msec="200">
+      <Sequence>
+        <EnableMotors/>
+        <GoTo goal="{target}"/>
+      </Sequence>
+      <DisableMotors/>
+    </Finally>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ManualSelectorExample">
+    <ManualSelector repeat_last_selection="false">
+      <GoTo goal="A"/>
+      <GoTo goal="B"/>
+      <SaySomething message="何もしない"/>
+    </ManualSelector>
+  </BehaviorTree>
+</root>

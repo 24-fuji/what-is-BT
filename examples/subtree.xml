@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="SubTreeExample">
+    <Sequence>
+      <Script code="move_goal := 'A'"/>
+      <SubTree ID="MoveRobot" name="first_move" target="{move_goal}" result="{move_result}"/>
+      <SaySomething message="{move_result}"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="MoveRobot">
+    <Fallback>
+      <Sequence>
+        <GoTo goal="{target}"/>
+        <Script code="result := 'goal reached'"/>
+      </Sequence>
+      <ForceFailure>
+        <Script code="result := 'error'"/>
+      </ForceFailure>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="AutoremapExample">
+    <Sequence>
+      <Script code="target := 'B'; result := ''"/>
+      <SubTree ID="MoveRobot" name="auto_move" _autoremap="true"/>
+      <SaySomething message="{result}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

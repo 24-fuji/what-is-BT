@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="CheckThenActExample">
+    <Sequence>
+      <Fallback name="ドアを開いた状態にする">
+        <IsDoorOpen/>
+        <OpenDoor/>
+      </Fallback>
+      <PassThroughDoor/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="RobustActionExample">
+    <Fallback>
+      <RetryUntilSuccessful num_attempts="3">
+        <Timeout msec="5000">
+          <GoTo goal="{target}"/>
+        </Timeout>
+      </RetryUntilSuccessful>
+      <AskForHelp/>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ChatteringExample">
+    <ReactiveSequence>
+      <ReactiveFallback name="電池を確保する">
+        <ScriptCondition name="電池は十分か" code="battery &gt; 20"/>
+        <Recharge/>
+      </ReactiveFallback>
+      <DoMainTask/>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="HysteresisExample">
+    <ReactiveSequence>
+      <ReactiveFallback name="電池を確保する">
+        <ScriptCondition name="電池は十分か" code="battery &gt; 20 &amp;&amp; !charging"/>
+        <Sequence>
+          <Script code="charging := true"/>
+          <Recharge/>
+          <Script code="charging := false"/>
+        </Sequence>
+      </ReactiveFallback>
+      <DoMainTask/>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="BackchainingExample">
+    <ReactiveFallback name="物が目的地にある">
+      <IsObjectAtGoal/>
+      <ReactiveSequence>
+        <ReactiveFallback name="物を持っている">
+          <IsHoldingObject/>
+          <ReactiveSequence>
+            <ReactiveFallback name="物の近くにいる">
+              <IsNearObject/>
+              <GoToObject/>
+            </ReactiveFallback>
+            <GraspObject/>
+          </ReactiveSequence>
+        </ReactiveFallback>
+        <ReactiveFallback name="目的地の近くにいる">
+          <IsNearGoal/>
+          <GoToGoal/>
+        </ReactiveFallback>
+        <PlaceObject/>
+      </ReactiveSequence>
+    </ReactiveFallback>
+  </BehaviorTree>
+</root>

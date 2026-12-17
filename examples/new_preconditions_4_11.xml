@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BT.CPP 4.11 以降が必要。
+     Groot2 1.7.0 で保存すると _onlyIf / _onStart が消えるため、bt_docs.btproj には含めていない -->
+<root BTCPP_format="4">
+  <BehaviorTree ID="NewPreConditionExample">
+    <Sequence>
+      <Script code="door_closed := true"/>
+      <OpenDoor _onlyIf="door_closed"/>
+      <GoTo goal="{target}" _onStart="arrived := false" _onSuccess="arrived := true"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
