@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" project_name="what-is-BT">
+    <include path="tutorial.xml"/>
+    <include path="concepts.xml"/>
+    <include path="control.xml"/>
+    <include path="decorator.xml"/>
+    <include path="action.xml"/>
+    <include path="condition.xml"/>
+    <include path="subtree.xml"/>
+    <include path="scripting.xml"/>
+    <!-- Groot2 が使うノードモデル。BT.CPP の実行には不要 -->
+    <TreeNodesModel>
+        <Action ID="AimWeapon" editable="true"/>
+        <Action ID="ApproachEnemy" editable="true"/>
+        <Action ID="ApproachObject" editable="true"/>
+        <Action ID="CalibrateArm" editable="true"/>
+        <Action ID="CalibrateCamera" editable="true"/>
+        <Action ID="CalibrateGripper" editable="true"/>
+        <Action ID="ClapHands" editable="true"/>
+        <Action ID="CloseFridge" editable="true"/>
+        <Action ID="CloseGripper" editable="true"/>
+        <Action ID="ContinueMission" editable="true"/>
+        <Action ID="DetectByCamera" editable="true"/>
+        <Action ID="DetectByLidar" editable="true"/>
+        <Action ID="DetectByRadar" editable="true"/>
+        <Action ID="DisableMotors" editable="true"/>
+        <Action ID="EnableMotors" editable="true"/>
+        <Action ID="FindFoodInBackpack" editable="true"/>
+        <Action ID="FindNearbyRestaurant" editable="true"/>
+        <Action ID="FireWeapon" editable="true"/>
+        <Action ID="GoTo" editable="true">
+            <input_port name="goal" type="std::string"/>
+        </Action>
+        <Action ID="GoToChargingStation" editable="true"/>
+        <Action ID="GrabBeer" editable="true"/>
+        <Action ID="HandleError" editable="true"/>
+        <Action ID="HandleIdle" editable="true"/>
+        <Action ID="HandleUnknownState" editable="true"/>
+        <Action ID="HandleWorking" editable="true"/>
+        <Condition ID="IsBatteryOK" editable="true"/>
+        <Condition ID="IsDoorClosed" editable="true"/>
+        <Condition ID="IsDoorOpen" editable="true"/>
+        <Condition ID="IsEnemyVisible" editable="true"/>
+        <Condition ID="IsHungry" editable="true"/>
+        <Condition ID="IsRested" editable="true"/>
+        <Action ID="OpenDoor" editable="true"/>
+        <Action ID="OpenFridge" editable="true"/>
+        <Action ID="OpenGripper" editable="true"/>
+        <Action ID="OrderFoodDelivery" editable="true"/>
+        <Action ID="PassThroughDoor" editable="true"/>
+        <Action ID="PickLock" editable="true"/>
+        <Action ID="ReloadWeapon" editable="true"/>
+        <Action ID="ReturnToHome" editable="true"/>
+        <Action ID="SaySomething" editable="true">
+            <input_port name="message" type="std::string"/>
+        </Action>
+        <Action ID="SleepInBed" editable="true"/>
+        <Action ID="SmashDoor" editable="true"/>
+        <Action ID="TryAnotherPath" editable="true"/>
+        <Action ID="UnlockDoor" editable="true"/>
+        <Action ID="UseWaypoint" editable="true">
+            <input_port name="waypoint" type="std::string"/>
+        </Action>
+        <!-- ここから下は BT.CPP 側のノードだが、Groot2 1.7.0 にモデルが内蔵されていないもの -->
+        <Control ID="Finally" editable="true">
+            <input_port name="halt_timeout_msec" type="unsigned int" default="0"/>
+        </Control>
+        <Control ID="ManualSelector" editable="true">
+            <input_port name="repeat_last_selection" type="bool" default="false"/>
+        </Control>
+        <Control ID="TryCatch" editable="true">
+            <input_port name="catch_on_halt" type="bool" default="false"/>
+        </Control>
+        <Decorator ID="SkipUnlessUpdated" editable="true">
+            <input_port name="entry" type="BT::Any"/>
+        </Decorator>
+        <Decorator ID="WaitValueUpdate" editable="true">
+            <input_port name="entry" type="BT::Any"/>
+        </Decorator>
+        <Action ID="UnsetBlackboard" editable="true">
+            <input_port name="key" type="std::string"/>
+        </Action>
+        <Action ID="WasEntryUpdated" editable="true">
+            <input_port name="entry" type="BT::Any"/>
+        </Action>
+        <Action ID="PopFromQueue" editable="true">
+            <input_port name="queue"/>
+            <output_port name="popped_item"/>
+        </Action>
+        <Action ID="AskForHelp" editable="true"/>
+        <Action ID="DoMainTask" editable="true"/>
+        <Action ID="GoToGoal" editable="true"/>
+        <Action ID="GoToObject" editable="true"/>
+        <Action ID="GraspObject" editable="true"/>
+        <Action ID="PlaceObject" editable="true"/>
+        <Action ID="Recharge" editable="true"/>
+        <Condition ID="IsHoldingObject" editable="true"/>
+        <Condition ID="IsNearGoal" editable="true"/>
+        <Condition ID="IsNearObject" editable="true"/>
+        <Condition ID="IsObjectAtGoal" editable="true"/>
+    </TreeNodesModel>
+</root>

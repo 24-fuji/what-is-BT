@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="AlwaysSuccessExample">
+    <Fallback>
+      <PickLock/>
+      <AlwaysSuccess name="ignore_failure"/>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="AlwaysFailureExample">
+    <Fallback>
+      <Sequence>
+        <SaySomething message="プランAは未実装です"/>
+        <AlwaysFailure name="not_implemented"/>
+      </Sequence>
+      <SaySomething message="プランBを実行します"/>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="ScriptExample">
+    <Sequence>
+      <Script code="msg := 'こんにちは'; count := 1"/>
+      <Script code="count += 1"/>
+      <SaySomething message="{msg}"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="SetBlackboardExample">
+    <Sequence>
+      <SetBlackboard value="A" output_key="target"/>
+      <SetBlackboard value="{target}" output_key="backup"/>
+      <GoTo goal="{backup}"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="UnsetBlackboardExample">
+    <Sequence>
+      <Script code="target := 'A'"/>
+      <GoTo goal="{target}"/>
+      <UnsetBlackboard key="target"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="SleepExample">
+    <Sequence>
+      <SaySomething message="2秒待ちます"/>
+      <Sleep msec="2000"/>
+      <SaySomething message="再開します"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="WasEntryUpdatedExample">
+    <Fallback>
+      <Inverter>
+        <WasEntryUpdated entry="{target}"/>
+      </Inverter>
+      <SaySomething message="目標が変わりました"/>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="PopFromQueueExample">
+    <KeepRunningUntilFailure>
+      <Sequence>
+        <PopFromQueue queue="{waypoints}" popped_item="{waypoint}"/>
+        <UseWaypoint waypoint="{waypoint}"/>
+      </Sequence>
+    </KeepRunningUntilFailure>
+  </BehaviorTree>
+</root>
