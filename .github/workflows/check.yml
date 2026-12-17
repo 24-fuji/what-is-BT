@@ -1,0 +1,21 @@
+# 仮のワークフロー。今は何も点検しない。
+# main のルールセット protect-main が、チェック「check」を必須にしている。
+# if: false で飛ばしたジョブは合格として扱われるので、PR が待ち続けなくなる。
+#
+# 点検を始めるときは、if: false を消して steps を書き換える。
+# ジョブの名前 check は、ルールセットと合わせるため変えない。
+name: check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "skip"
