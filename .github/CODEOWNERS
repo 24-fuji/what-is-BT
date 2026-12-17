@@ -1,0 +1,3 @@
+# main のルールセット protect-main が「codeownersの承認」を必須にしている。
+# 全ファイルの変更に 24-fuji の承認が必要。
+* @24-fuji
