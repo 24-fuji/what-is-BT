@@ -2,6 +2,7 @@
 <root BTCPP_format="4" project_name="what-is-BT">
     <include path="tutorial.xml"/>
     <include path="concepts.xml"/>
+    <include path="ros2.xml"/>
     <include path="control.xml"/>
     <include path="decorator.xml"/>
     <include path="action.xml"/>
@@ -98,5 +99,21 @@
         <Condition ID="IsNearGoal" editable="true"/>
         <Condition ID="IsNearObject" editable="true"/>
         <Condition ID="IsObjectAtGoal" editable="true"/>
+        <Action ID="SleepAction" editable="true">
+            <input_port name="action_name" type="std::string"/>
+            <input_port name="msec" type="unsigned int"/>
+        </Action>
+        <Action ID="SetBool" editable="true">
+            <input_port name="service_name" type="std::string"/>
+            <input_port name="value" type="bool"/>
+        </Action>
+        <Condition ID="IsBatteryHigh" editable="true">
+            <input_port name="topic_name" type="std::string"/>
+            <input_port name="min" type="double"/>
+        </Condition>
+        <Condition ID="PublishString" editable="true">
+            <input_port name="topic_name" type="std::string"/>
+            <input_port name="text" type="std::string"/>
+        </Condition>
     </TreeNodesModel>
 </root>

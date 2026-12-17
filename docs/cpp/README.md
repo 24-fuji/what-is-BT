@@ -16,7 +16,7 @@ BT を動かすには、2 つのものを用意します。
 | [ツリーの作成と実行](running-trees.md) | ファクトリ、tick の方法、中断 |
 | [ロガー](loggers.md) | 状態の変化を記録する |
 | [テストとモック](testing.md) | ノードを差し替えて試す |
-| [ROS 2 で使う](ros2.md) | アクション、サービス、トピック |
+| [ROS 2 で使う](../ros2/README.md) | 別の章。BehaviorTree.ROS2 の使い方 |
 
 ## 導入
 

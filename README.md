@@ -1,6 +1,6 @@
 # what-is-BT
 
-**BehaviorTree.CPP と Groot2 の日本語ドキュメント**です。
+**BehaviorTree.CPP、Groot2、BehaviorTree.ROS2 の日本語ドキュメント**です。
 
 > 🤖 このドキュメントは AI(Claude Opus 5.5)が生成したものです。
 >
@@ -15,6 +15,7 @@
 | ソフトウェア | 版 |
 |---|---|
 | BehaviorTree.CPP | **4.11.2**(2026-12-14 公開) |
+| BehaviorTree.ROS2 | **0.3.0**(コミット `6c6aa07`、2025-11-25) |
 | Groot2 | 画面と動作は **1.7.0**(2026 年 12 月時点の最新版は 1.10.0) |
 
 ## 読む人と読み方
@@ -39,12 +40,13 @@
 
 1. [考え方と設計の基本](docs/basics/concepts.md) → [XML の書き方](docs/basics/xml-format.md) → [ポートと Blackboard](docs/basics/ports-and-blackboard.md)
 2. [Control ノードの選び方](docs/control/README.md)
-3. [カスタムノードの作り方](docs/cpp/custom-nodes.md) → [ROS 2 で使う](docs/cpp/ros2.md)
+3. [カスタムノードの作り方](docs/cpp/custom-nodes.md) → [ROS 2 で使う](docs/ros2/README.md)
 
 ### 理論を知りたい人
 
 1. [制御理論から見た Behavior Tree](docs/basics/theory.md)(定式化、収束、安全、チャタリング、後ろ向き連鎖、参考文献)
 2. [ReactiveSequence](docs/control/ReactiveSequence.md)、[Parallel](docs/control/Parallel.md)、[Timeout](docs/decorator/Timeout.md) などの「発展」
+3. [ROS 2 での設計と実時間性](docs/ros2/design.md)
 
 ## 目次
 
@@ -76,7 +78,14 @@
 ### C++
 
 - [導入と最初のプログラム](docs/cpp/README.md) / [カスタムノードの作り方](docs/cpp/custom-nodes.md) / [ツリーの作成と実行](docs/cpp/running-trees.md)
-- [ロガー](docs/cpp/loggers.md) / [テストとモック](docs/cpp/testing.md) / [ROS 2 で使う](docs/cpp/ros2.md)
+- [ロガー](docs/cpp/loggers.md) / [テストとモック](docs/cpp/testing.md)
+
+### ROS 2 (BehaviorTree.ROS2)
+
+- [概要、導入、最小のプログラム](docs/ros2/README.md) / [公式のサンプルを動かす](docs/ros2/samples.md)
+- 通信のノード: [RosActionNode](docs/ros2/RosActionNode.md) / [RosServiceNode](docs/ros2/RosServiceNode.md) / [RosTopicSubNode](docs/ros2/RosTopicSubNode.md) / [RosTopicPubNode](docs/ros2/RosTopicPubNode.md)
+- [登録、名前、プラグイン](docs/ros2/registration.md) / [TreeExecutionServer](docs/ros2/TreeExecutionServer.md)
+- [設計と実時間性](docs/ros2/design.md)(反応の遅れ、止め方、QoS。発展)
 
 ### リファレンス
 
@@ -103,13 +112,14 @@ groot2 -f examples/bt_docs.btproj
 - 「実際の動き」の表と、チャタリングの図は、4.9.0 で実行した結果です。
 - 「発展」と[制御理論のページ](docs/basics/theory.md)の定義と定理は、論文と教科書の arXiv 版をもとにしています。出典はページの最後にあります。設計の目安と数値例には、このドキュメントで加えた説明を含みます。
 - XML のサンプルは、4.11.2 付属のスキーマ `bt4.xsd` で検証しています。
-- 「内部コード」は、4.11.2 のソースからの引用です。各引用に元の場所へのリンクがあります。
+- **BehaviorTree.ROS2 の章は、ソースを読んで書きました。コンパイルも実行もしていません。** QoS の受信数だけは、ROS 2 Humble の標準機能で実測しました。
+- 「内部コード」は、4.11.2(ROS 2 の章では BehaviorTree.ROS2 の上記のコミット)のソースからの引用です。各引用に元の場所へのリンクがあります。
 
 ## 出典とライセンス
 
 - [BehaviorTree.CPP](https://github.com/BehaviorTree/BehaviorTree.CPP)(MIT License, Copyright (c) 2015-2018 Michele Colledanchise, 2018-2025 Davide Faconti, Eurecat)
 - [公式ドキュメント](https://www.behaviortree.dev/)
-- [BehaviorTree.ROS2](https://github.com/BehaviorTree/BehaviorTree.ROS2)
+- [BehaviorTree.ROS2](https://github.com/BehaviorTree/BehaviorTree.ROS2)(Apache License 2.0。一部のファイルは MIT License)
 - [Groot2](https://www.behaviortree.dev/groot)(スクリーンショット)
 
-「内部コード」とサンプルの一部は BehaviorTree.CPP からの引用で、元の著作権表示と [MIT License](docs/reference/BehaviorTree.CPP-LICENSE.txt) に従います。このリポジトリは非公式のもので、開発元とは関係ありません。
+「内部コード」とサンプルの一部は BehaviorTree.CPP からの引用で、元の著作権表示と [MIT License](docs/reference/BehaviorTree.CPP-LICENSE.txt) に従います。ROS 2 の章の引用は [Apache License 2.0](docs/reference/BehaviorTree.ROS2-LICENSE.txt) に従います。このリポジトリは非公式のもので、開発元とは関係ありません。
